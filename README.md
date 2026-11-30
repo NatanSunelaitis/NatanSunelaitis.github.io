@@ -8,7 +8,7 @@ Site estático, sem framework e sem etapa de build. Publicado pelo GitHub Pages 
 index.html          conteúdo da página
 css/styles.css      estilos; cores e fontes nas variáveis do topo
 js/main.js          abas dos projetos e exibição das mídias
-assets/img/         foto, imagens, capas dos vídeos, favicon e imagem de prévia
+assets/img/         foto (recorte), imagens, capas dos vídeos, favicon e imagem de prévia
 assets/video/       vídeos (.mp4)
 assets/docs/        currículo em PDF
 ```
@@ -35,7 +35,7 @@ Basta colocar o arquivo com o nome abaixo na pasta certa. Enquanto o arquivo nã
 
 | Onde aparece | Arquivo | Capa do vídeo (opcional) |
 |---|---|---|
-| Foto do topo (proporção 4:5) | `assets/img/foto.jpg` | |
+| Foto do topo (recorte com fundo transparente, .webp) | `assets/img/foto-recorte.webp` | |
 | Cronograma do Pix Automático (4:3) | `assets/img/pix-cronograma.jpg` | |
 | Vídeo do cartão, na aba Cartão de débito | `assets/video/cartao-apresentacao.mp4` | `assets/img/cartao-apresentacao-poster.jpg` |
 | Vídeo do método | `assets/video/modelo-adaptado.mp4` | `assets/img/modelo-adaptado-poster.jpg` |

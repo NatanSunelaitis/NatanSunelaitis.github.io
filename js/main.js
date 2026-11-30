@@ -1,6 +1,7 @@
 /* Portfólio · Natan Sunelaitis
    1. Abas dos projetos, com suporte a mouse e teclado.
-   2. Espaços de mídia: mostram a foto ou o vídeo quando o arquivo existe. */
+   2. Espaços de mídia: mostram a foto ou o vídeo quando o arquivo existe.
+   3. Retrato do topo: acompanha levemente o mouse. */
 
 (function () {
   'use strict';
@@ -67,4 +68,31 @@
       else media.addEventListener('loadedmetadata', show, { once: true });
     }
   });
+  /* ---------- 3. Retrato do topo ----------
+     Em telas com mouse, cartão, foto e destaques se deslocam em
+     profundidades diferentes conforme o ponteiro se move pelo topo. */
+  var portrait = document.querySelector('[data-portrait]');
+  var hero = document.querySelector('.hero');
+  var canMove = window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (portrait && hero && canMove) {
+    var frame = null;
+    hero.addEventListener('pointermove', function (event) {
+      var r = portrait.getBoundingClientRect();
+      var x = (event.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
+      var y = (event.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
+      x = Math.max(-1, Math.min(1, x));
+      y = Math.max(-1, Math.min(1, y));
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () {
+        portrait.style.setProperty('--px', x.toFixed(3));
+        portrait.style.setProperty('--py', y.toFixed(3));
+      });
+    });
+    hero.addEventListener('pointerleave', function () {
+      portrait.style.setProperty('--px', 0);
+      portrait.style.setProperty('--py', 0);
+    });
+  }
 })();
